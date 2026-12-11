@@ -32,7 +32,8 @@
       "translucency": {
         "enabled": true,
         "value": 0.15
-      }
+      },
+      "specular": false
     }
   ],
   "supported-platforms": {
