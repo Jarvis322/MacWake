@@ -1,0 +1,41 @@
+{
+  "fill": {
+    "automatic-gradient": "extended-srgb:0.06000,0.10000,0.19000,1.00000"
+  },
+  "groups": [
+    {
+      "name": "Wake",
+      "layers": [
+        {
+          "image-name": "03-horizon.svg",
+          "name": "03-horizon",
+          "glass": true
+        },
+        {
+          "image-name": "02-sun.svg",
+          "name": "02-sun",
+          "glass": true
+        },
+        {
+          "image-name": "01-halo.svg",
+          "name": "01-halo"
+        },
+        {
+          "image-name": "00-sky.svg",
+          "name": "00-sky"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.15
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared"
+  }
+}

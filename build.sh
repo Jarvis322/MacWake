@@ -16,24 +16,19 @@ echo "=== Creating App Bundle Directory Structure ==="
 mkdir -p "${MACOS_DIR}"
 mkdir -p "${RESOURCES_DIR}"
 
-echo "=== Creating AppIcon.icns ==="
-if [ -f "app_icon_source.png" ]; then
-    mkdir -p AppIcon.iconset
-    sips -s format png -z 16 16      app_icon_source.png --out AppIcon.iconset/icon_16x16.png > /dev/null
-    sips -s format png -z 32 32      app_icon_source.png --out AppIcon.iconset/icon_16x16@2x.png > /dev/null
-    sips -s format png -z 32 32      app_icon_source.png --out AppIcon.iconset/icon_32x32.png > /dev/null
-    sips -s format png -z 64 64      app_icon_source.png --out AppIcon.iconset/icon_32x32@2x.png > /dev/null
-    sips -s format png -z 128 128    app_icon_source.png --out AppIcon.iconset/icon_128x128.png > /dev/null
-    sips -s format png -z 256 256    app_icon_source.png --out AppIcon.iconset/icon_128x128@2x.png > /dev/null
-    sips -s format png -z 256 256    app_icon_source.png --out AppIcon.iconset/icon_256x256.png > /dev/null
-    sips -s format png -z 512 512    app_icon_source.png --out AppIcon.iconset/icon_256x256@2x.png > /dev/null
-    sips -s format png -z 512 512    app_icon_source.png --out AppIcon.iconset/icon_512x512.png > /dev/null
-    sips -s format png -z 1024 1024  app_icon_source.png --out AppIcon.iconset/icon_512x512@2x.png > /dev/null
-    iconutil -c icns AppIcon.iconset -o AppIcon.icns
-    rm -rf AppIcon.iconset
-    cp AppIcon.icns "${RESOURCES_DIR}/AppIcon.icns"
-    echo "AppIcon.icns created and packaged."
-fi
+echo "=== Compiling app icon ==="
+# AppIcon.icon is the Icon Composer document. actool turns it into Assets.car, which
+# macOS 26+ renders with the system glass (a plain .icns made from a flattened export is
+# put inside a grey frame there), plus AppIcon.icns for older macOS. The root copy of the
+# .icns is what the App Store build script packages.
+ICON_BUILD_DIR="$(mktemp -d)"
+xcrun actool "$(pwd)/AppIcon.icon" --compile "${ICON_BUILD_DIR}" --platform macosx \
+    --minimum-deployment-target 14.0 --app-icon AppIcon \
+    --output-partial-info-plist "${ICON_BUILD_DIR}/partial.plist" > /dev/null
+cp "${ICON_BUILD_DIR}/Assets.car" "${RESOURCES_DIR}/Assets.car"
+cp "${ICON_BUILD_DIR}/AppIcon.icns" "${RESOURCES_DIR}/AppIcon.icns"
+cp "${ICON_BUILD_DIR}/AppIcon.icns" AppIcon.icns
+rm -rf "${ICON_BUILD_DIR}"
 
 echo "=== Creating Info.plist ==="
 cat <<EOF > "${CONTENTS_DIR}/Info.plist"
@@ -64,6 +59,8 @@ cat <<EOF > "${CONTENTS_DIR}/Info.plist"
     <key>LSUIElement</key>
     <string>1</string>
     <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundleIconName</key>
     <string>AppIcon</string>
     <key>NSHighResolutionCapable</key>
     <true/>
