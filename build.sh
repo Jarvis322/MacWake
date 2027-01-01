@@ -73,7 +73,7 @@ cat <<EOF > "${CONTENTS_DIR}/Info.plist"
     <key>ITSAppUsesNonExemptEncryption</key>
     <false/>
     <key>SUPublicEDKey</key>
-    <string>wZGVOUc0aWD29DwSzAjmOKmGm2deTNLayS08g2URkeY=</string>
+    <string>KOAPz2oKLeEL+w1i5RUPMlPCGNPh16isoHLpCEUihoo=</string>
     <key>SUFeedURL</key>
     <string>https://raw.githubusercontent.com/Jarvis322/MacWake/main/appcast.xml</string>
 </dict>
