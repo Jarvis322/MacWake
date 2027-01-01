@@ -65,12 +65,15 @@ clicking it opens the full panel — Session, History, Hardware, and Settings.
 *   **🌀 Monitor tab — Fan + Top Apps:**
     *   Fan status, 1-hour speed history, and manual target RPM (experimental — auto-reverts to system control above 92°C) live in their own tab.
     *   Top running apps ranked by CPU or RAM, sampled on demand like Activity Monitor / iStat Menus.
+    *   **🤫 Quiet Fan:** keeps the fan at its minimum while the chip is only warm, and lets macOS speed it up above the temperature you pick (60–85°C). Once the Mac cools, macOS takes over again so the fan can stop on its own.
+    *   **🔋 Battery Use by App:** see which apps drained the battery, for Today or the last 7 days. MacWake reads each app's energy use every minute while on battery and shows its share; the data never leaves your Mac.
 *   **🎯 Smart Charging Extras:**
     *   One-tap limit presets (60/70/80/90%), a one-shot "Charge to 100% Once" override for travel days, and Full Charge by Schedule — 100% ready at the time you pick, every day.
+    *   **🧠 Learn My Routine:** instead of a fixed time, Full Charge by Schedule learns when you usually unplug on each day of the week and finishes the charge just before that.
     *   Heat Guard pauses charging above 40°C and resumes when the battery cools.
     *   Custom Low Battery alert at the level you choose, ahead of macOS's own.
 *   **⚡️ Shortcuts & Widget:**
-    *   Shortcuts app actions: Set Charge Limit, Charge to 100% Once, Start Cleaning Mode, Get Battery Status.
+    *   Shortcuts app actions: Set Charge Limit, Charge to 100% Once, Start Cleaning Mode, Get Battery Status, Set Quiet Fan, Get Battery Use by App, Get Battery Health Forecast.
     *   Native macOS widget (small & medium) with battery ring, health, temperature, and limit status.
     *   Export your health/cycle history, sessions, and adapter log as CSV.
 *   **⚙️ Settings, organised:**
@@ -109,6 +112,7 @@ clicking it opens the full panel — Session, History, Hardware, and Settings.
 *   **📈 Battery Health Decay Log:**
     *   Automated historical log that records the date and cycle count every time the maximum battery capacity changes.
     *   Displays a stylish timeline of retroactive capacity degradation in the Hardware tab.
+    *   **🔮 Health Forecast:** after about two months of history, estimates when battery health will reach 80% at your current pace, and how many points it loses a year.
 *   **🚀 Easy Access & Auto-Start:**
     *   Option to automatically Launch at Login.
     *   Advanced dynamic color palette compatible with dark/light modes.

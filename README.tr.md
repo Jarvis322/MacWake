@@ -60,12 +60,15 @@ Mac'in algılanıyor ve Apple'ın açıkladığı ölçülerle çiziliyor — Ma
 *   **🌀 İzleme sekmesi — Fan + En Çok Kullanan Uygulamalar:**
     *   Fan durumu, bir saatlik hız geçmişi ve elle belirlenen hedef RPM (deneysel — 92°C'nin üzerinde otomatik olarak sistem denetimine döner) kendi sekmesinde yer alır.
     *   Çalışan uygulamaları CPU veya RAM kullanımına göre sıralar; Activity Monitor / iStat Menus gibi yalnızca istendiğinde örnekleme yapar.
+    *   **🤫 Sessiz Fan:** çip yalnızca ılıkken fanı en düşük hızda tutar; seçtiğiniz sıcaklığın (60–85°C) üzerinde macOS'in fanı hızlandırmasına izin verir. Mac soğuyunca denetim yeniden macOS'e geçer, böylece fan kendiliğinden durabilir.
+    *   **🔋 Uygulamalara Göre Pil Kullanımı:** pili hangi uygulamaların tükettiğini Bugün veya son 7 gün için görün. MacWake, pildeyken her dakika uygulamaların enerji kullanımını okur ve paylarını gösterir; veriler Mac'inizden hiç çıkmaz.
 *   **🎯 Ek Akıllı Şarj Özellikleri:**
     *   Tek dokunuşla sınır ön ayarları (%60/%70/%80/%90), seyahat günleri için tek seferlik “Bu Kez %100'e Şarj Et” geçersiz kılma seçeneği ve Programa Göre Tam Şarj — her gün seçtiğiniz saatte %100 şarjla hazır olur.
+    *   **🧠 Alışkanlığımı Öğren:** Programa Göre Tam Şarj, sabit bir saat yerine haftanın her günü fişi genellikle ne zaman çektiğinizi öğrenir ve şarjı tam öncesinde tamamlar.
     *   Isı Koruması, sıcaklık 40°C'yi aştığında şarjı duraklatır ve pil soğuduğunda sürdürür.
     *   Seçtiğiniz düzeyde, macOS'in kendi uyarısından önce gösterilen özel düşük pil uyarısı.
 *   **⚡️ Shortcuts ve Araç Takımı:**
-    *   Shortcuts uygulaması eylemleri: Şarj Sınırını Ayarla, Bu Kez %100'e Şarj Et, Temizlik Modunu Başlat, Pil Durumunu Al.
+    *   Shortcuts uygulaması eylemleri: Şarj Sınırını Ayarla, Bu Kez %100'e Şarj Et, Temizlik Modunu Başlat, Pil Durumunu Al, Sessiz Fanı Ayarla, Uygulamalara Göre Pil Kullanımını Al, Pil Sağlığı Tahminini Al.
     *   Pil halkası, pil sağlığı, sıcaklık ve sınır durumunu gösteren yerel macOS araç takımı (küçük ve orta).
     *   Pil sağlığı/döngü geçmişinizi, oturumları ve adaptör günlüğünü CSV olarak dışa aktarın.
 *   **⚙️ Düzenlenmiş Ayarlar:**
@@ -104,6 +107,7 @@ Mac'in algılanıyor ve Apple'ın açıkladığı ölçülerle çiziliyor — Ma
 *   **📈 Pil Sağlığı Düşüş Günlüğü:**
     *   Maksimum pil kapasitesi her değiştiğinde tarih ve döngü sayısını kaydeden otomatik geçmiş günlüğü.
     *   Donanım sekmesinde geriye dönük kapasite düşüşünü şık bir zaman çizelgesiyle gösterir.
+    *   **🔮 Pil Sağlığı Tahmini:** yaklaşık iki aylık geçmişten sonra, mevcut hızla pil sağlığının ne zaman %80'e ineceğini ve yılda kaç puan kaybettiğini tahmin eder.
 *   **🚀 Kolay Erişim ve Otomatik Başlatma:**
     *   Oturum açıldığında otomatik olarak başlatma seçeneği.
     *   Koyu/açık modlarla uyumlu gelişmiş dinamik renk paleti.
