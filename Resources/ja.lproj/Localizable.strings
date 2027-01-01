@@ -524,3 +524,37 @@
 "GOAL_SETTING_DAILY" = "1日の目標";
 "GOAL_SETTING_WEEKLY" = "1週間の目標";
 "GOAL_SETTING_MONTHLY" = "1か月の目標";
+
+/* App energy history, smart charging, Quiet Fan, health forecast */
+"QUIET_FAN_HELP" = "チップが温かい間はファンを最低速度に保ち、選んだ温度を超えるとmacOSが回転数を上げられるようにします。Macが冷えるとmacOSに制御が戻るため、ファンは自動で停止できます。";
+"LEARN_ROUTINE_HELP" = "曜日ごとに電源を外す時刻を学習し、固定の時刻ではなくその直前にフル充電を終えるようにします。";
+"LEARNED_TARGET_FMT" = "次のフル充電：%@まで";
+"HEALTH_FORECAST_FMT" = "現在のペースでは%1$@ごろ（年に約%2$@ポイント）。";
+"INTENT_TOP_ENERGY_FMT" = "今日バッテリーを最も使ったのは%@です。";
+"BATTERY USE BY APP" = "アプリ別のバッテリー使用量";
+"Today" = "今日";
+"7 Days" = "7日間";
+"Measured while running on battery. Nothing recorded for this period yet." = "バッテリー駆動中に計測します。この期間の記録はまだありません。";
+"System & Background" = "システムとバックグラウンド";
+"Quiet Fan" = "静音ファン";
+"Holding the fan at its minimum." = "ファンを最低速度に保っています。";
+"macOS is in control right now." = "現在はmacOSが制御しています。";
+"Let the fan speed up above" = "ファンの回転を上げる温度";
+"Learn My Routine" = "使い方を学習";
+"Learning when you usually unplug — a few more days needed." = "電源を外す時刻を学習中です。あと数日必要です。";
+"Battery health is at or below 80%." = "バッテリーの状態は80%以下です。";
+"A forecast needs about two months of health history." = "予測には約2か月分の状態の履歴が必要です。";
+"No meaningful decline — 80% is years away." = "目立った低下はありません。80%までは何年もかかります。";
+"Health Forecast" = "状態の予測";
+"Set Quiet Fan" = "静音ファンを設定";
+"Keeps the fan at its minimum until the chip reaches the chosen temperature." = "チップが選んだ温度に達するまでファンを最低速度に保ちます。";
+"On" = "オン";
+"This Mac has no fan to control." = "このMacには制御できるファンがありません。";
+"Quiet Fan is on." = "静音ファンはオンです。";
+"Quiet Fan is off — macOS controls the fan." = "静音ファンはオフです。ファンはmacOSが制御します。";
+"Get Battery Use by App" = "アプリ別のバッテリー使用量を取得";
+"Lists the apps that used the most battery today." = "今日バッテリーを最も使ったアプリを表示します。";
+"No battery use recorded today yet." = "今日のバッテリー使用量はまだ記録されていません。";
+"Get Battery Health Forecast" = "バッテリーの状態の予測を取得";
+"Estimates when battery health will reach 80%." = "バッテリーの状態が80%になる時期を推定します。";
+"Battery Use by App" = "アプリ別バッテリー";

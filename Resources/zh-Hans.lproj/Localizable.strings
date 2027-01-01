@@ -524,3 +524,37 @@
 "GOAL_SETTING_DAILY" = "每日目标";
 "GOAL_SETTING_WEEKLY" = "每周目标";
 "GOAL_SETTING_MONTHLY" = "每月目标";
+
+/* App energy history, smart charging, Quiet Fan, health forecast */
+"QUIET_FAN_HELP" = "芯片温热时让风扇保持最低转速，超过你选择的温度后由 macOS 提高转速。Mac 冷却后重新交给 macOS 控制，风扇可以自行停转。";
+"LEARN_ROUTINE_HELP" = "学习你每周每天通常拔下电源的时间，并在那之前完成充满，而不是固定在某个时间。";
+"LEARNED_TARGET_FMT" = "下次充满时间：%@";
+"HEALTH_FORECAST_FMT" = "按当前速度约在 %1$@（每年约下降 %2$@ 个百分点）。";
+"INTENT_TOP_ENERGY_FMT" = "今天耗电最多的是：%@。";
+"BATTERY USE BY APP" = "按应用划分的电池使用";
+"Today" = "今天";
+"7 Days" = "7 天";
+"Measured while running on battery. Nothing recorded for this period yet." = "仅在使用电池供电时测量。此时段尚无记录。";
+"System & Background" = "系统与后台";
+"Quiet Fan" = "静音风扇";
+"Holding the fan at its minimum." = "正在让风扇保持最低转速。";
+"macOS is in control right now." = "当前由 macOS 控制。";
+"Let the fan speed up above" = "风扇加速的温度";
+"Learn My Routine" = "学习我的习惯";
+"Learning when you usually unplug — a few more days needed." = "正在学习你拔下电源的时间，还需要几天。";
+"Battery health is at or below 80%." = "电池健康度已达到或低于 80%。";
+"A forecast needs about two months of health history." = "预测需要约两个月的健康度记录。";
+"No meaningful decline — 80% is years away." = "没有明显下降，距离 80% 还有好几年。";
+"Health Forecast" = "健康度预测";
+"Set Quiet Fan" = "设置静音风扇";
+"Keeps the fan at its minimum until the chip reaches the chosen temperature." = "在芯片达到所选温度之前，让风扇保持最低转速。";
+"On" = "开启";
+"This Mac has no fan to control." = "这台 Mac 没有可控制的风扇。";
+"Quiet Fan is on." = "静音风扇已开启。";
+"Quiet Fan is off — macOS controls the fan." = "静音风扇已关闭，风扇由 macOS 控制。";
+"Get Battery Use by App" = "获取按应用划分的电池使用";
+"Lists the apps that used the most battery today." = "列出今天耗电最多的应用。";
+"No battery use recorded today yet." = "今天尚未记录电池使用。";
+"Get Battery Health Forecast" = "获取电池健康度预测";
+"Estimates when battery health will reach 80%." = "估算电池健康度何时降到 80%。";
+"Battery Use by App" = "按应用耗电";

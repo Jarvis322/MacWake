@@ -699,6 +699,10 @@ struct MacWakeMenuView: View {
             Divider()
 
             topProcessesSection
+
+            Divider()
+
+            AppEnergySection()
         }
     }
 
@@ -1255,6 +1259,8 @@ struct MacWakeMenuView: View {
                     .padding(.trailing, 4)
             }
             settingsCard {
+                quietFanRows
+                rowDivider()
                 HStack(spacing: 11) {
                     iconTile("fanblades.fill", .cyan)
                     Text("Manual Fan Speed").font(.subheadline)
@@ -1336,6 +1342,46 @@ struct MacWakeMenuView: View {
                     Spacer()
                 }
                 .padding(.horizontal, 12).padding(.vertical, 8)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var quietFanRows: some View {
+        HStack(spacing: 11) {
+            iconTile("wind", .teal)
+            VStack(alignment: .leading, spacing: 1) {
+                Text("Quiet Fan").font(.subheadline)
+                if chargeLimit.quietFanEnabled {
+                    Text(chargeLimit.quietFanHolding
+                         ? String(localized: "Holding the fan at its minimum.")
+                         : String(localized: "macOS is in control right now."))
+                        .font(.system(size: 9))
+                        .foregroundColor(chargeLimit.quietFanHolding ? .teal : .secondary)
+                }
+            }
+            Spacer()
+            Toggle("Quiet Fan", isOn: $chargeLimit.quietFanEnabled)
+                .labelsHidden().toggleStyle(.switch).controlSize(.small)
+        }
+        .padding(.horizontal, 12).padding(.vertical, 8)
+        .help("QUIET_FAN_HELP")
+
+        if chargeLimit.quietFanEnabled {
+            rowDivider()
+            sliderBlock {
+                HStack {
+                    Text("Let the fan speed up above").font(.caption).foregroundColor(.secondary)
+                    Spacer()
+                    Text(Measurement(value: Double(chargeLimit.quietFanThreshold), unit: UnitTemperature.celsius)
+                        .formatted(.measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0)))))
+                        .font(.caption.bold()).foregroundColor(.teal)
+                }
+                Slider(value: Binding(
+                    get: { Double(chargeLimit.quietFanThreshold) },
+                    set: { chargeLimit.quietFanThreshold = Int($0) }
+                ), in: 60...85, step: 1)
+                .accessibilityLabel(Text("Let the fan speed up above"))
             }
         }
     }
@@ -1554,6 +1600,25 @@ struct MacWakeMenuView: View {
                     }
                     .padding(.horizontal, 12).padding(.vertical, 8)
                     .help("SCHEDULE_HELP")
+
+                    if chargeLimit.scheduledChargeEnabled {
+                        rowDivider()
+                        HStack(spacing: 11) {
+                            iconTile("figure.walk.departure", .mint)
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text("Learn My Routine").font(.subheadline)
+                                if chargeLimit.scheduledChargeLearns {
+                                    Text(scheduledTargetDescription)
+                                        .font(.system(size: 9)).foregroundColor(.secondary)
+                                }
+                            }
+                            Spacer()
+                            Toggle("Learn My Routine", isOn: $chargeLimit.scheduledChargeLearns)
+                                .labelsHidden().toggleStyle(.switch).controlSize(.small)
+                        }
+                        .padding(.horizontal, 12).padding(.vertical, 8)
+                        .help("LEARN_ROUTINE_HELP")
+                    }
 
                     rowDivider()
                     HStack(spacing: 11) {
@@ -2565,6 +2630,35 @@ struct MacWakeMenuView: View {
         String(format: "%.1f", value)
     }
 
+    private var scheduledTargetDescription: String {
+        guard let next = chargeLimit.nextScheduledTarget() else {
+            return String(localized: "Learning when you usually unplug — a few more days needed.")
+        }
+        let when = next.formatted(.dateTime.weekday(.abbreviated).hour().minute())
+        return String(format: String(localized: "LEARNED_TARGET_FMT"), when)
+    }
+
+    private var healthForecastRow: some View {
+        let outcome = HealthForecast.outcome(
+            history: tracker.healthHistory.map { (date: $0.date, health: $0.health) },
+            current: tracker.batteryHealth, now: Date())
+        let text = HealthForecast.summary(outcome)
+        return HStack(spacing: 10) {
+            DepthIcon(symbol: "chart.line.downtrend.xyaxis", tint: .orange, size: 22)
+            VStack(alignment: .leading, spacing: 1) {
+                Text("Health Forecast").font(.caption).fontWeight(.medium)
+                Text(text)
+                    .font(.caption2)
+                    .foregroundColor(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(8)
+        .depthSurface(cornerRadius: 9)
+        .accessibilityElement(children: .combine)
+    }
+
     private var batteryHealthDecaySection: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
@@ -2586,6 +2680,8 @@ struct MacWakeMenuView: View {
                 .buttonStyle(.plain)
                 .help("Recheck battery health now")
             }
+
+            healthForecastRow
 
             if tracker.healthHistory.isEmpty {
                 Text("No health changes recorded yet.")

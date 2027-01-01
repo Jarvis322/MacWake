@@ -124,6 +124,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
         // that timer alone. (Cleaning Mode doesn't exist in the sandboxed App Store build.)
         #if !APPSTORE
         CleaningModeManager.shared.stop()
+        AppEnergyLedger.shared.save()
         #endif
     }
 

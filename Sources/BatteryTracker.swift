@@ -386,6 +386,9 @@ class BatteryTracker: ObservableObject {
 
     init() {
         BatteryTracker.sharedForIntents = self
+        #if !APPSTORE
+        AppEnergyLedger.shared.start { [weak self] in self.map { !$0.isPluggedIn } ?? false }
+        #endif
         loadSettings()
         loadData()
         setupPowerMonitoring()
@@ -450,6 +453,7 @@ class BatteryTracker: ObservableObject {
         // Fan-control safety failsafe: hand fans back to the system if it runs hot.
         let maxTemp = max(cpuTemperature ?? 0, gpuTemperature ?? 0, batteryTemperature)
         ChargeLimitManager.shared.fanTemperatureCheck(maxTempC: maxTemp)
+        ChargeLimitManager.shared.quietFanCheck(temperature: cpuTemperature, rpm: currentFanSpeed)
     }
     #endif
 

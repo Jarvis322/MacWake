@@ -60,7 +60,68 @@ struct StartCleaningModeIntent: AppIntent {
     }
 }
 
+struct SetQuietFanIntent: AppIntent {
+    static let title: LocalizedStringResource = "Set Quiet Fan"
+    static let description = IntentDescription("Keeps the fan at its minimum until the chip reaches the chosen temperature.")
+
+    @Parameter(title: "On", default: true)
+    var enabled: Bool
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        let manager = ChargeLimitManager.shared
+        guard manager.helperStatus == .ready else {
+            return .result(dialog: IntentDialog(stringLiteral: String(localized: "Advanced Controls aren't set up yet — enable them once in MacWake's settings.")))
+        }
+        guard manager.fanCount > 0 else {
+            return .result(dialog: IntentDialog(stringLiteral: String(localized: "This Mac has no fan to control.")))
+        }
+        manager.quietFanEnabled = enabled
+        return .result(dialog: IntentDialog(stringLiteral: enabled
+            ? String(localized: "Quiet Fan is on.")
+            : String(localized: "Quiet Fan is off — macOS controls the fan.")))
+    }
+}
+
+struct TopEnergyAppsIntent: AppIntent {
+    static let title: LocalizedStringResource = "Get Battery Use by App"
+    static let description = IntentDescription("Lists the apps that used the most battery today.")
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
+        let rows = EnergyAttribution.shares(of: AppEnergyLedger.shared.totals(daysBack: 1), limit: 3)
+        guard !rows.isEmpty else {
+            let text = String(localized: "No battery use recorded today yet.")
+            return .result(value: text, dialog: IntentDialog(stringLiteral: text))
+        }
+        let list = rows.map { row in
+            let name = row.key == EnergyAttribution.systemKey
+                ? String(localized: "System & Background")
+                : EnergyAttribution.displayName(forBundlePath: row.key)
+            return "\(name) \(row.share.formatted(.percent.precision(.fractionLength(0))))"
+        }.formatted(.list(type: .and))
+        let text = String(format: String(localized: "INTENT_TOP_ENERGY_FMT"), list)
+        return .result(value: text, dialog: IntentDialog(stringLiteral: text))
+    }
+}
+
 #endif
+
+struct HealthForecastIntent: AppIntent {
+    static let title: LocalizedStringResource = "Get Battery Health Forecast"
+    static let description = IntentDescription("Estimates when battery health will reach 80%.")
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
+        guard let tracker = BatteryTracker.sharedForIntents else {
+            return .result(value: "", dialog: IntentDialog(stringLiteral: String(localized: "MacWake is still starting up — try again in a moment.")))
+        }
+        let text = HealthForecast.summary(HealthForecast.outcome(
+            history: tracker.healthHistory.map { (date: $0.date, health: $0.health) },
+            current: tracker.batteryHealth, now: Date()))
+        return .result(value: text, dialog: IntentDialog(stringLiteral: text))
+    }
+}
 
 struct BatteryStatusIntent: AppIntent {
     static let title: LocalizedStringResource = "Get Battery Status"
@@ -89,7 +150,19 @@ struct MacWakeShortcuts: AppShortcutsProvider {
             shortTitle: "Charge to 100% Once",
             systemImageName: "battery.100.bolt"
         )
+        AppShortcut(
+            intent: TopEnergyAppsIntent(),
+            phrases: ["What used my battery with \(.applicationName)"],
+            shortTitle: "Battery Use by App",
+            systemImageName: "chart.bar.xaxis"
+        )
         #endif
+        AppShortcut(
+            intent: HealthForecastIntent(),
+            phrases: ["Get battery health forecast with \(.applicationName)"],
+            shortTitle: "Health Forecast",
+            systemImageName: "chart.line.downtrend.xyaxis"
+        )
         AppShortcut(
             intent: BatteryStatusIntent(),
             phrases: ["Get battery status with \(.applicationName)"],

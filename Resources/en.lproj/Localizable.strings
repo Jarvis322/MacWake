@@ -190,3 +190,10 @@
 "GOAL_SETTING_DAILY" = "Daily Goal";
 "GOAL_SETTING_WEEKLY" = "Weekly Goal";
 "GOAL_SETTING_MONTHLY" = "Monthly Goal";
+
+/* App energy history, smart charging, Quiet Fan, health forecast */
+"QUIET_FAN_HELP" = "Keeps the fan at its minimum while the chip is warm, and lets macOS speed it up above the temperature you choose. When the Mac cools down macOS takes over again, so the fan can stop on its own.";
+"LEARN_ROUTINE_HELP" = "Learns when you usually unplug on each day of the week and aims the full charge just before that, instead of at a fixed time.";
+"LEARNED_TARGET_FMT" = "Next full charge by %@";
+"HEALTH_FORECAST_FMT" = "Around %1$@ at the current pace (about %2$@ points a year).";
+"INTENT_TOP_ENERGY_FMT" = "Most battery use today: %@.";

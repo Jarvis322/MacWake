@@ -1,3 +1,5 @@
 /* App Shortcut invocation phrases. Keep ${applicationName} intact. */
 "Charge to full with ${applicationName}" = "使用 ${applicationName} 将电池充满";
 "Get battery status with ${applicationName}" = "使用 ${applicationName} 获取电池状态";
+"What used my battery with ${applicationName}" = "用${applicationName}查看哪些应用耗电";
+"Get battery health forecast with ${applicationName}" = "用${applicationName}获取电池健康度预测";

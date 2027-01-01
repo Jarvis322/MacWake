@@ -524,3 +524,37 @@
 "GOAL_SETTING_DAILY" = "일간 목표";
 "GOAL_SETTING_WEEKLY" = "주간 목표";
 "GOAL_SETTING_MONTHLY" = "월간 목표";
+
+/* App energy history, smart charging, Quiet Fan, health forecast */
+"QUIET_FAN_HELP" = "칩이 따뜻한 동안 팬을 최저 속도로 유지하고, 선택한 온도를 넘으면 macOS가 속도를 높이도록 합니다. Mac이 식으면 macOS가 다시 제어하므로 팬이 스스로 멈출 수 있습니다.";
+"LEARN_ROUTINE_HELP" = "요일별로 보통 언제 전원을 분리하는지 학습해, 고정된 시간 대신 그 직전에 완전 충전을 마칩니다.";
+"LEARNED_TARGET_FMT" = "다음 완전 충전: %@까지";
+"HEALTH_FORECAST_FMT" = "현재 속도라면 %1$@쯤 (1년에 약 %2$@포인트).";
+"INTENT_TOP_ENERGY_FMT" = "오늘 배터리를 가장 많이 사용한 앱: %@.";
+"BATTERY USE BY APP" = "앱별 배터리 사용량";
+"Today" = "오늘";
+"7 Days" = "7일";
+"Measured while running on battery. Nothing recorded for this period yet." = "배터리로 작동하는 동안 측정합니다. 이 기간에는 아직 기록이 없습니다.";
+"System & Background" = "시스템 및 백그라운드";
+"Quiet Fan" = "저소음 팬";
+"Holding the fan at its minimum." = "팬을 최저 속도로 유지하는 중입니다.";
+"macOS is in control right now." = "지금은 macOS가 제어하고 있습니다.";
+"Let the fan speed up above" = "팬 속도를 높일 온도";
+"Learn My Routine" = "사용 패턴 학습";
+"Learning when you usually unplug — a few more days needed." = "전원을 분리하는 시간을 학습하는 중입니다. 며칠 더 필요합니다.";
+"Battery health is at or below 80%." = "배터리 성능 상태가 80% 이하입니다.";
+"A forecast needs about two months of health history." = "예측하려면 약 두 달 치 성능 상태 기록이 필요합니다.";
+"No meaningful decline — 80% is years away." = "뚜렷한 감소가 없습니다. 80%까지는 몇 년이 남았습니다.";
+"Health Forecast" = "성능 상태 예측";
+"Set Quiet Fan" = "저소음 팬 설정";
+"Keeps the fan at its minimum until the chip reaches the chosen temperature." = "칩이 선택한 온도에 도달할 때까지 팬을 최저 속도로 유지합니다.";
+"On" = "켬";
+"This Mac has no fan to control." = "이 Mac에는 제어할 팬이 없습니다.";
+"Quiet Fan is on." = "저소음 팬이 켜졌습니다.";
+"Quiet Fan is off — macOS controls the fan." = "저소음 팬이 꺼졌습니다. 팬은 macOS가 제어합니다.";
+"Get Battery Use by App" = "앱별 배터리 사용량 가져오기";
+"Lists the apps that used the most battery today." = "오늘 배터리를 가장 많이 사용한 앱을 보여줍니다.";
+"No battery use recorded today yet." = "오늘 기록된 배터리 사용량이 아직 없습니다.";
+"Get Battery Health Forecast" = "배터리 성능 상태 예측 가져오기";
+"Estimates when battery health will reach 80%." = "배터리 성능 상태가 80%에 도달하는 시기를 추정합니다.";
+"Battery Use by App" = "앱별 배터리";

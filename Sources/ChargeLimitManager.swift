@@ -217,6 +217,15 @@ final class ChargeLimitManager: ObservableObject {
             UserDefaults.standard.set(scheduledChargeMinutes, forKey: "scheduledChargeMinutes")
         }
     }
+    /// Aim for the time the Mac is usually unplugged instead of the fixed time.
+    @Published var scheduledChargeLearns: Bool {
+        didSet { UserDefaults.standard.set(scheduledChargeLearns, forKey: "scheduledChargeLearns") }
+    }
+    /// Recent moments the Mac came off the charger after a real charging session.
+    @Published private(set) var unplugEvents: [Date]
+    private var pluggedSince: Date?
+    private var lastPhysicallyPlugged: Bool?
+
     /// True while inside the pre-target charge window (drives the UI status line).
     @Published private(set) var scheduledChargeActive = false
     private var scheduledChargeAnnounced = false
@@ -236,19 +245,51 @@ final class ChargeLimitManager: ObservableObject {
     /// window opens for a target, we hold it open through the post-target window.
     private var scheduledWindowLatch: Date?
 
+    /// The full-charge target on the given day: the learned unplug time in learning mode,
+    /// otherwise the fixed time. Nil when learning hasn't seen enough of this kind of day.
+    func scheduledTarget(on day: Date) -> Date? {
+        let minutes = scheduledChargeLearns
+            ? UnplugHabits.predictedMinutes(on: day, events: unplugEvents)
+            : scheduledChargeMinutes
+        guard let minutes else { return nil }
+        return Calendar.current.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: day)
+    }
+
+    /// The next target still ahead, for the settings row.
+    func nextScheduledTarget(now: Date = Date()) -> Date? {
+        (0...7).lazy.compactMap { offset -> Date? in
+            guard let day = Calendar.current.date(byAdding: .day, value: offset, to: now) else { return nil }
+            return self.scheduledTarget(on: day)
+        }.first { $0 > now }
+    }
+
+    private func recordPlugState(physicallyPlugged: Bool, now: Date = Date()) {
+        defer { lastPhysicallyPlugged = physicallyPlugged }
+        guard let last = lastPhysicallyPlugged, last != physicallyPlugged else {
+            if physicallyPlugged, pluggedSince == nil { pluggedSince = now }
+            return
+        }
+        if physicallyPlugged {
+            pluggedSince = now
+            return
+        }
+        if let since = pluggedSince, now.timeIntervalSince(since) >= UnplugHabits.minimumPluggedDuration {
+            unplugEvents = Array((unplugEvents + [now]).suffix(UnplugHabits.maximumEvents))
+            UserDefaults.standard.set(unplugEvents.map(\.timeIntervalSince1970), forKey: "unplugEvents")
+        }
+        pluggedSince = nil
+    }
+
     private func scheduledChargeWindow(batteryLevel: Int, now: Date = Date()) -> Bool {
         guard scheduledChargeEnabled else { scheduledWindowLatch = nil; return false }
         let cal = Calendar.current
-        var comps = cal.dateComponents([.year, .month, .day], from: now)
-        comps.hour = scheduledChargeMinutes / 60
-        comps.minute = scheduledChargeMinutes % 60
-        guard let todayTarget = cal.date(from: comps) else { return false }
 
         let missing = max(0, 100 - batteryLevel)
         let leadSeconds = Double(missing) * 150 + 900
 
         for dayOffset in 0...1 {
-            guard let target = cal.date(byAdding: .day, value: dayOffset, to: todayTarget) else { continue }
+            guard let day = cal.date(byAdding: .day, value: dayOffset, to: now),
+                  let target = scheduledTarget(on: day) else { continue }
             let closeAt = target.addingTimeInterval(2 * 3600)
             // Already committed to this target and still within its window → stay open,
             // regardless of how far the shrinking lead has drifted the open-boundary.
@@ -340,9 +381,27 @@ final class ChargeLimitManager: ObservableObject {
     @Published var fanControlEnabled: Bool {
         didSet {
             UserDefaults.standard.set(fanControlEnabled, forKey: "fanControlEnabled")
+            if fanControlEnabled, quietFanEnabled { quietFanEnabled = false }
             Task { await applyFan() }
         }
     }
+
+    /// Quiet Fan: keeps the fan at its minimum while the chip is warm but under the
+    /// threshold. Exclusive with the manual target; both drive the same SMC mode.
+    @Published var quietFanEnabled: Bool {
+        didSet {
+            UserDefaults.standard.set(quietFanEnabled, forKey: "quietFanEnabled")
+            if quietFanEnabled, fanControlEnabled { fanControlEnabled = false }
+            if !quietFanEnabled { releaseQuietFan() }
+        }
+    }
+    @Published var quietFanThreshold: Int {
+        didSet { UserDefaults.standard.set(quietFanThreshold, forKey: "quietFanThreshold") }
+    }
+    /// True while Quiet Fan is holding the fan at its minimum.
+    @Published private(set) var quietFanHolding = false
+    private var quietFanChangedAt: Date?
+    private var quietFanRequestInFlight = false
 
     @Published var fanTargetRPM: Int {
         didSet {
@@ -448,6 +507,11 @@ final class ChargeLimitManager: ObservableObject {
         self.scheduledChargeEnabled = d.bool(forKey: "scheduledChargeEnabled")
         let savedSchedule = d.object(forKey: "scheduledChargeMinutes") as? Int
         self.scheduledChargeMinutes = savedSchedule.map { min(1439, max(0, $0)) } ?? 540   // default 09:00
+        self.scheduledChargeLearns = d.bool(forKey: "scheduledChargeLearns")
+        self.unplugEvents = (d.array(forKey: "unplugEvents") as? [Double] ?? []).map(Date.init(timeIntervalSince1970:))
+        self.quietFanEnabled = d.bool(forKey: "quietFanEnabled")
+        let savedQuiet = d.integer(forKey: "quietFanThreshold")
+        self.quietFanThreshold = savedQuiet == 0 ? 75 : min(85, max(60, savedQuiet))
         let savedDischarge = d.object(forKey: "dischargeTarget") as? Int
         self.dischargeTarget = savedDischarge.map { min(95, max(20, $0)) } ?? 60
         // A missing key means either a fresh install (never asked, so default off) or an
@@ -753,7 +817,7 @@ final class ChargeLimitManager: ObservableObject {
     func restoreChargingOnQuit() {
         guard let proxy = remoteProxy() else { return }
         let needsCharge = (lastAdapterEnabled == false)
-        let needsFan = fanControlEnabled
+        let needsFan = fanControlEnabled || quietFanHolding
         let needsFirmware = firmwareLimitActive
         guard needsCharge || needsFan || needsFirmware else { return }
         let sem = DispatchSemaphore(value: 0)
@@ -789,6 +853,8 @@ final class ChargeLimitManager: ObservableObject {
     /// on immediately and oscillate. `lastAdapterEnabled == false` means we are the
     /// ones holding, so the charger is still physically connected.
     func evaluate(batteryLevel: Int, isPluggedIn: Bool, externalHoldPercent: Int? = nil) {
+        // A limit that cuts the adapter makes the Mac read as unplugged while the cable is in.
+        recordPlugState(physicallyPlugged: isPluggedIn || lastAdapterEnabled == false)
         guard helperStatus == .ready, isEnabled else {
             if lastAdapterEnabled == false { Task { await restoreCharging() } }
             if firmwareLimitActive { Task { await releaseFirmwareLimit() } }
@@ -1423,6 +1489,12 @@ final class ChargeLimitManager: ObservableObject {
     /// calibration path, and clears the persisted preference so wake can't silently reapply
     /// a target that was never re-confirmed safe for whatever comes after sleep.
     func cancelFanControlBeforeSleep() {
+        if quietFanHolding, let proxy = remoteProxy() {
+            let semaphore = DispatchSemaphore(value: 0)
+            proxy.setFanManual(false, rpm: 0) { _ in semaphore.signal() }
+            _ = semaphore.wait(timeout: .now() + 2)
+            quietFanHolding = false
+        }
         guard fanControlEnabled else { return }
         if let proxy = remoteProxy() {
             let semaphore = DispatchSemaphore(value: 0)
@@ -1718,6 +1790,40 @@ final class ChargeLimitManager: ObservableObject {
         proxy.setEnergyMode(target) { [weak self] _ in
             Task { @MainActor in self?.readEnergyMode() }
         }
+    }
+
+    /// Called with each sensor refresh (every 30 s). Changes are at least a minute apart so a
+    /// temperature hovering at a boundary can't make the fan hunt.
+    func quietFanCheck(temperature: Double?, rpm: Double?, now: Date = Date()) {
+        guard quietFanEnabled, helperStatus == .ready, fanCount > 0, !quietFanRequestInFlight else { return }
+        let hold = QuietFanRule.shouldHold(currentlyHolding: quietFanHolding, temperature: temperature,
+                                           rpm: rpm, minRPM: fanMinRPM, threshold: quietFanThreshold)
+        guard hold != quietFanHolding else { return }
+        if let changed = quietFanChangedAt, now.timeIntervalSince(changed) < 60, hold { return }
+        guard let proxy = remoteProxy() else { return }
+        quietFanRequestInFlight = true
+        quietFanChangedAt = now
+        let rpm = fanMinRPM
+        Task {
+            let applied = await xpcBool(timeout: hold ? fanEngageTimeout : 3) { reply in
+                proxy.setFanManual(hold, rpm: rpm, reply: reply)
+            }
+            quietFanRequestInFlight = false
+            guard quietFanEnabled else { return }
+            if hold, !applied {
+                // This Mac's SMC refused the takeover; say so like the manual control does.
+                fanControlUnsupported = true
+                quietFanEnabled = false
+                return
+            }
+            quietFanHolding = hold && applied
+        }
+    }
+
+    private func releaseQuietFan() {
+        guard quietFanHolding else { return }
+        quietFanHolding = false
+        restoreFanAuto()
     }
 
     func fanTemperatureCheck(maxTempC: Double) {

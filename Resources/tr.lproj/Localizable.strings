@@ -514,3 +514,37 @@
 "GOAL_SETTING_DAILY" = "Günlük Hedef";
 "GOAL_SETTING_WEEKLY" = "Haftalık Hedef";
 "GOAL_SETTING_MONTHLY" = "Aylık Hedef";
+
+/* App energy history, smart charging, Quiet Fan, health forecast */
+"QUIET_FAN_HELP" = "Çip ılıkken fanı en düşük hızda tutar, seçtiğin sıcaklığın üstünde macOS'un hızlandırmasına izin verir. Mac soğuyunca kontrol yeniden macOS'a geçer, böylece fan kendiliğinden durabilir.";
+"LEARN_ROUTINE_HELP" = "Haftanın her günü şarjdan genelde ne zaman çıkardığını öğrenir ve tam şarjı sabit bir saat yerine bunun hemen öncesine ayarlar.";
+"LEARNED_TARGET_FMT" = "Sonraki tam şarj: %@";
+"HEALTH_FORECAST_FMT" = "Mevcut hızla yaklaşık %1$@ (yılda yaklaşık %2$@ puan).";
+"INTENT_TOP_ENERGY_FMT" = "Bugün en çok pil kullananlar: %@.";
+"BATTERY USE BY APP" = "UYGULAMALARA GÖRE PİL KULLANIMI";
+"Today" = "Bugün";
+"7 Days" = "7 Gün";
+"Measured while running on battery. Nothing recorded for this period yet." = "Pilden çalışırken ölçülür. Bu dönem için henüz kayıt yok.";
+"System & Background" = "Sistem ve Arka Plan";
+"Quiet Fan" = "Sessiz Fan";
+"Holding the fan at its minimum." = "Fan en düşük hızda tutuluyor.";
+"macOS is in control right now." = "Şu an kontrol macOS'ta.";
+"Let the fan speed up above" = "Fanın hızlanacağı sıcaklık";
+"Learn My Routine" = "Alışkanlığımı Öğren";
+"Learning when you usually unplug — a few more days needed." = "Şarjdan ne zaman çıkardığın öğreniliyor — birkaç gün daha gerekli.";
+"Battery health is at or below 80%." = "Pil sağlığı %80'de ya da altında.";
+"A forecast needs about two months of health history." = "Tahmin için yaklaşık iki aylık sağlık geçmişi gerekiyor.";
+"No meaningful decline — 80% is years away." = "Kayda değer bir düşüş yok — %80'e yıllar var.";
+"Health Forecast" = "Sağlık Tahmini";
+"Set Quiet Fan" = "Sessiz Fanı Ayarla";
+"Keeps the fan at its minimum until the chip reaches the chosen temperature." = "Çip seçilen sıcaklığa ulaşana kadar fanı en düşük hızda tutar.";
+"On" = "Açık";
+"This Mac has no fan to control." = "Bu Mac'te kontrol edilecek fan yok.";
+"Quiet Fan is on." = "Sessiz Fan açık.";
+"Quiet Fan is off — macOS controls the fan." = "Sessiz Fan kapalı — fanı macOS yönetiyor.";
+"Get Battery Use by App" = "Uygulamalara Göre Pil Kullanımını Al";
+"Lists the apps that used the most battery today." = "Bugün en çok pil kullanan uygulamaları listeler.";
+"No battery use recorded today yet." = "Bugün henüz pil kullanımı kaydedilmedi.";
+"Get Battery Health Forecast" = "Pil Sağlığı Tahminini Al";
+"Estimates when battery health will reach 80%." = "Pil sağlığının ne zaman %80'e ineceğini tahmin eder.";
+"Battery Use by App" = "Uygulamalara Göre Pil";

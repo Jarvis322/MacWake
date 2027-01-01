@@ -1,3 +1,5 @@
 /* App Shortcut invocation phrases. Keep ${applicationName} intact. */
 "Charge to full with ${applicationName}" = "${applicationName}でバッテリーを100%まで充電";
 "Get battery status with ${applicationName}" = "${applicationName}でバッテリーの状態を取得";
+"What used my battery with ${applicationName}" = "${applicationName}でバッテリーを使ったアプリを確認";
+"Get battery health forecast with ${applicationName}" = "${applicationName}でバッテリーの状態の予測を取得";
