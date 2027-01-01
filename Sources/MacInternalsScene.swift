@@ -1251,12 +1251,23 @@ final class MacInternalsScene {
     }
 }
 
+/// One scene for the app's lifetime. The menu-bar panel rebuilds its window and view tree on
+/// every open, so a scene owned by the view was rebuilt (geometry, textures) each time.
 @MainActor
 final class MacSceneController {
     let model: MacInternalsScene
     var finish: MacFinish
 
-    init(finish: MacFinish) {
+    private static var instance: MacSceneController?
+
+    static func shared(finish: MacFinish) -> MacSceneController {
+        if let instance { return instance }
+        let controller = MacSceneController(finish: finish)
+        instance = controller
+        return controller
+    }
+
+    private init(finish: MacFinish) {
         self.finish = finish
         // The built-in panel is the only one with a notch, so it's the one to measure.
         let builtIn = NSScreen.screens.first { $0.miNotchSize != .zero }
@@ -1275,19 +1286,16 @@ struct MacInternalsView: View {
     let motion: Bool
     let finish: MacFinish
 
-    @State private var controller: MacSceneController
-
     init(readings: MacSceneReadings, selection: Binding<MacPart?>, active: Bool, motion: Bool, finish: MacFinish) {
         self.readings = readings
         _selection = selection
         self.active = active
         self.motion = motion
         self.finish = finish
-        _controller = State(initialValue: MacSceneController(finish: finish))
     }
 
     var body: some View {
-        MacSceneRepresentable(controller: controller, readings: readings, selection: $selection,
+        MacSceneRepresentable(controller: .shared(finish: finish), readings: readings, selection: $selection,
                               active: active, motion: motion, finish: finish)
             .accessibilityElement()
             .accessibilityLabel(Text("SCENE_HINT"))
@@ -1383,6 +1391,10 @@ private struct MacSceneRepresentable: NSViewRepresentable {
         view.allowsCameraControl = false
         controller.view = view
         controller.focused = selection
+        if controller.finish != finish {
+            controller.finish = finish
+            controller.model.setFinish(finish)
+        }
         controller.model.apply(readings, motion: motion)
         controller.model.focus(on: selection, animated: false)
         if motion, selection == nil { controller.model.startSway() }
