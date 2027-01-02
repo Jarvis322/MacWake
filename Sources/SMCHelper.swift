@@ -218,6 +218,82 @@ class SMCHelper {
 
         return nil
     }
+
+    // MARK: - GPU temperature
+
+    /// Apple Silicon GPU die sensors ("Tg" + two characters, float). Newer chips (M5 so far)
+    /// expose them only through the SMC, not through the HID thermal interface.
+    /// Looked up once: the key set is fixed per machine.
+    private static let gpuTemperatureKeys: [(key: String, size: UInt32)] = {
+        guard let connection = openSMC() else { return [] }
+        defer { closeSMC(connection) }
+        guard let count = readUInt32(connection: connection, key: "#KEY") else { return [] }
+
+        var keys: [(key: String, size: UInt32)] = []
+        for index in 0..<count {
+            var input = SMCParamStruct()
+            input.data8 = 8 // kSMCGetKeyFromIndex
+            input.data32 = index
+            var output = SMCParamStruct()
+            var outputSize = MemoryLayout<SMCParamStruct>.stride
+            guard IOConnectCallStructMethod(connection, 2, &input, MemoryLayout<SMCParamStruct>.stride,
+                                            &output, &outputSize) == kIOReturnSuccess,
+                  output.result == 0 else { continue }
+            let key = fourCharCodeToString(output.key)
+            guard key.hasPrefix("Tg"),
+                  let info = getKeyInfo(connection: connection, key: key),
+                  fourCharCodeToString(info.dataType) == "flt " else { continue }
+            keys.append((key, info.dataSize))
+        }
+        return keys
+    }()
+
+    /// Average of the GPU die sensors in °C, or nil where the SMC has none.
+    static func getGPUTemperature() -> Double? {
+        let keys = gpuTemperatureKeys
+        guard !keys.isEmpty, let connection = openSMC() else { return nil }
+        defer { closeSMC(connection) }
+
+        var sum = 0.0
+        var count = 0
+        for (key, size) in keys {
+            var input = SMCParamStruct()
+            input.key = stringToFourCharCode(key)
+            input.keyInfo.dataSize = size
+            input.data8 = 5 // kSMCReadKey
+            var output = SMCParamStruct()
+            var outputSize = MemoryLayout<SMCParamStruct>.stride
+            guard IOConnectCallStructMethod(connection, 2, &input, MemoryLayout<SMCParamStruct>.stride,
+                                            &output, &outputSize) == kIOReturnSuccess,
+                  output.result == 0 else { continue }
+            var value: Float32 = 0
+            withUnsafeMutableBytes(of: &value) { ptr in
+                ptr[0] = output.bytes.0; ptr[1] = output.bytes.1
+                ptr[2] = output.bytes.2; ptr[3] = output.bytes.3
+            }
+            let celsius = Double(value)
+            // Unpopulated sensors read 0; discard those and anything implausible.
+            guard celsius.isFinite, celsius > 0, celsius < 120 else { continue }
+            sum += celsius
+            count += 1
+        }
+        return count > 0 ? sum / Double(count) : nil
+    }
+
+    private static func readUInt32(connection: io_connect_t, key: String) -> UInt32? {
+        guard let info = getKeyInfo(connection: connection, key: key), info.dataSize == 4 else { return nil }
+        var input = SMCParamStruct()
+        input.key = stringToFourCharCode(key)
+        input.keyInfo.dataSize = info.dataSize
+        input.data8 = 5 // kSMCReadKey
+        var output = SMCParamStruct()
+        var outputSize = MemoryLayout<SMCParamStruct>.stride
+        guard IOConnectCallStructMethod(connection, 2, &input, MemoryLayout<SMCParamStruct>.stride,
+                                        &output, &outputSize) == kIOReturnSuccess,
+              output.result == 0 else { return nil }
+        return UInt32(output.bytes.0) << 24 | UInt32(output.bytes.1) << 16
+            | UInt32(output.bytes.2) << 8 | UInt32(output.bytes.3)
+    }
 }
 
 #endif

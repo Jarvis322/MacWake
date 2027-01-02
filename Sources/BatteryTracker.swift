@@ -447,7 +447,7 @@ class BatteryTracker: ObservableObject {
         let sensors = ThermalSensors.shared
         guard sensors.isAvailable else { return }
         self.cpuTemperature = sensors.cpuTemperature
-        self.gpuTemperature = sensors.gpuTemperature
+        self.gpuTemperature = sensors.gpuTemperature ?? SMCHelper.getGPUTemperature()
         self.ssdTemperature = sensors.ssdTemperature
 
         // Fan-control safety failsafe: hand fans back to the system if it runs hot.
