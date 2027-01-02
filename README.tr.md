@@ -60,6 +60,7 @@ Mac'in algılanıyor ve Apple'ın açıkladığı ölçülerle çiziliyor — Ma
 *   **🌀 İzleme sekmesi — Fan + En Çok Kullanan Uygulamalar:**
     *   Fan durumu, bir saatlik hız geçmişi ve elle belirlenen hedef RPM (deneysel — 92°C'nin üzerinde otomatik olarak sistem denetimine döner) kendi sekmesinde yer alır.
     *   Çalışan uygulamaları CPU veya RAM kullanımına göre sıralar; Activity Monitor / iStat Menus gibi yalnızca istendiğinde örnekleme yapar.
+    *   **🧠 Çip Etkinliği:** GPU kullanımı, GPU gücü ve sıcaklığı ile Neural Engine'in ne kadar süre meşgul olduğu; siz bakarken iki saniyede bir yenilenir.
     *   **🤫 Sessiz Fan:** çip yalnızca ılıkken fanı en düşük hızda tutar; seçtiğiniz sıcaklığın (60–85°C) üzerinde macOS'in fanı hızlandırmasına izin verir. Mac soğuyunca denetim yeniden macOS'e geçer, böylece fan kendiliğinden durabilir.
     *   **🔋 Uygulamalara Göre Pil Kullanımı:** pili hangi uygulamaların tükettiğini Bugün veya son 7 gün için görün. MacWake, pildeyken her dakika uygulamaların enerji kullanımını okur ve paylarını gösterir; veriler Mac'inizden hiç çıkmaz.
 *   **🎯 Ek Akıllı Şarj Özellikleri:**

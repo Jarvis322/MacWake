@@ -65,6 +65,7 @@ clicking it opens the full panel — Session, History, Hardware, and Settings.
 *   **🌀 Monitor tab — Fan + Top Apps:**
     *   Fan status, 1-hour speed history, and manual target RPM (experimental — auto-reverts to system control above 92°C) live in their own tab.
     *   Top running apps ranked by CPU or RAM, sampled on demand like Activity Monitor / iStat Menus.
+    *   **🧠 Chip Activity:** GPU usage, GPU power and temperature, and how much of the time the Neural Engine was busy, refreshed every two seconds while you look.
     *   **🤫 Quiet Fan:** keeps the fan at its minimum while the chip is only warm, and lets macOS speed it up above the temperature you pick (60–85°C). Once the Mac cools, macOS takes over again so the fan can stop on its own.
     *   **🔋 Battery Use by App:** see which apps drained the battery, for Today or the last 7 days. MacWake reads each app's energy use every minute while on battery and shows its share; the data never leaves your Mac.
 *   **🎯 Smart Charging Extras:**
