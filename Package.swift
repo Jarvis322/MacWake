@@ -36,7 +36,10 @@ let package = Package(
             name: "MacWake",
             dependencies: macwakeDeps,
             path: "Sources",
-            exclude: ["README.md"]
+            exclude: ["README.md"],
+            // GPU energy and Neural Engine activity (SoCActivity.swift) come from IOReport,
+            // a private library, so the App Store build leaves it out with that code.
+            linkerSettings: isAppStore ? [] : [.linkedLibrary("IOReport")]
         ),
         .executableTarget(
             name: "MacWakeHelper",

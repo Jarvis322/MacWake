@@ -558,3 +558,10 @@
 "Get Battery Health Forecast" = "获取电池健康度预测";
 "Estimates when battery health will reach 80%." = "估算电池健康度何时降到 80%。";
 "Battery Use by App" = "按应用耗电";
+
+/* Chip activity */
+"CHIP ACTIVITY" = "芯片活动";
+"Neural Engine" = "神经网络引擎";
+"Time busy" = "忙碌时间占比";
+"NEURAL_ENGINE_ACTIVITY_HELP" = "神经网络引擎显示的是其忙碌时间的占比。macOS 不会报告其算力的使用比例。";
+"SCENE_SOC_ACTIVITY_FMT" = "GPU %1$@ · 神经网络引擎 %2$@";

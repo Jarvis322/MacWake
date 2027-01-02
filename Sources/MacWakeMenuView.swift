@@ -549,10 +549,20 @@ struct MacWakeMenuView: View {
                     .foregroundColor(.white.opacity(0.6))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
-                Text(info.detail)
-                    .font(.system(size: 9))
-                    .foregroundColor(.white.opacity(0.45))
-                    .lineLimit(2)
+                Group {
+                    #if !APPSTORE
+                    if part == .soc {
+                        SoCActivityDetail(gpuTemperature: tracker.gpuTemperature)
+                    } else {
+                        Text(info.detail)
+                    }
+                    #else
+                    Text(info.detail)
+                    #endif
+                }
+                .font(.system(size: 9))
+                .foregroundColor(.white.opacity(0.45))
+                .lineLimit(2)
                 if part == .display { finishSwatches }
             }
             Spacer(minLength: 4)
@@ -695,6 +705,10 @@ struct MacWakeMenuView: View {
                 Divider()
                 fanControlUnavailableHint
             }
+
+            Divider()
+
+            SoCActivitySection(gpuTemperature: tracker.gpuTemperature)
 
             Divider()
 

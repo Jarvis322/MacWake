@@ -548,3 +548,10 @@
 "Get Battery Health Forecast" = "Pil Sağlığı Tahminini Al";
 "Estimates when battery health will reach 80%." = "Pil sağlığının ne zaman %80'e ineceğini tahmin eder.";
 "Battery Use by App" = "Uygulamalara Göre Pil";
+
+/* Chip activity */
+"CHIP ACTIVITY" = "ÇİP ETKİNLİĞİ";
+"Neural Engine" = "Neural Engine";
+"Time busy" = "Meşgul olduğu süre";
+"NEURAL_ENGINE_ACTIVITY_HELP" = "Neural Engine, meşgul olduğu sürenin payını gösterir. macOS kapasitesinin ne kadarının kullanıldığını bildirmez.";
+"SCENE_SOC_ACTIVITY_FMT" = "GPU %1$@ · Neural Engine %2$@";

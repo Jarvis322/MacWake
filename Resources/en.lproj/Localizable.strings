@@ -197,3 +197,7 @@
 "LEARNED_TARGET_FMT" = "Next full charge by %@";
 "HEALTH_FORECAST_FMT" = "Around %1$@ at the current pace (about %2$@ points a year).";
 "INTENT_TOP_ENERGY_FMT" = "Most battery use today: %@.";
+
+/* Chip activity */
+"NEURAL_ENGINE_ACTIVITY_HELP" = "Neural Engine shows the share of time it was busy. macOS doesn't report how much of its capacity is in use.";
+"SCENE_SOC_ACTIVITY_FMT" = "GPU %1$@ · Neural Engine %2$@";

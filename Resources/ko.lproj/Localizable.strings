@@ -558,3 +558,10 @@
 "Get Battery Health Forecast" = "배터리 성능 상태 예측 가져오기";
 "Estimates when battery health will reach 80%." = "배터리 성능 상태가 80%에 도달하는 시기를 추정합니다.";
 "Battery Use by App" = "앱별 배터리";
+
+/* Chip activity */
+"CHIP ACTIVITY" = "칩 활동";
+"Neural Engine" = "Neural Engine";
+"Time busy" = "작동한 시간";
+"NEURAL_ENGINE_ACTIVITY_HELP" = "Neural Engine은 작동한 시간의 비율을 표시합니다. macOS는 처리 용량 중 얼마나 사용 중인지 알려 주지 않습니다.";
+"SCENE_SOC_ACTIVITY_FMT" = "GPU %1$@ · Neural Engine %2$@";
